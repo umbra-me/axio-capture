@@ -19,8 +19,8 @@ In `src-tauri/`: `cargo check --locked`, `cargo fmt -- --check`, `cargo clippy -
 
 ## Capture, permissions, and local data
 
-- Keep `xcap` in `capture.rs` and map viewport CSS pixels to image pixels there (`xcap` monitor geometry is logical points on macOS and physical pixels on Windows/X11; place overlays in matching units). Keep window creation, native drag/drop, and system settings in Rust (`src-tauri/capabilities/default.json`); pass images as raw bytes; keep save dialogs and disk writes off the main thread.
-- Validate both raw and expanded filename patterns after separator normalization. Auto-Save must use exclusive `export::save_new` (never overwrite or follow symlinks); only confirmed Save As may replace a file.
+- Keep `xcap` in `capture.rs` and map viewport CSS pixels to image pixels there (`xcap` monitor geometry is logical points on macOS and physical pixels on Windows/X11; place overlays in matching units). Keep window creation, native drag/drop and system settings in Rust, and the `editor` / `overlay-*` labels in `src-tauri/capabilities/default.json`. Keep IPC names in `src/shared/ipc.ts`; pass images as raw bytes; keep save dialogs and disk writes off the main thread.
+- Validate both raw and expanded filename patterns after separator normalization. Auto-Save must use exclusive `export::save_new` (never overwrite or follow a link); only confirmed Save As may replace a file. Preserve unknown tokens verbatim and add new ones to `TOKENS`, `token()` and the tests.
 - Preserve `#[serde(default)]` for older settings files and one validation path. Register the new hotkey before writing settings and restore the old hotkey on registration or write failure.
 - Preflight Screen Recording before capture (macOS returns wallpaper without grant). Reset only this app's stale entry, leave the grant toggle to the user, and restart after grant. Wayland capture uses the desktop portal and global shortcuts require compositor `GlobalShortcuts` support; keep platform-specific plugin APIs behind `cfg`.
 
@@ -31,11 +31,11 @@ In `src-tauri/`: `cargo check --locked`, `cargo fmt -- --check`, `cargo clippy -
 - Keep automatic update checks disabled in debug builds and when `check_updates` is off. Tray checks are interactive: install only after user acceptance, restart only after successful install, and run blocking dialogs off the main thread. Keep the macOS move-to-Applications offer so the updater targets one installed copy.
 - `bundle.createUpdaterArtifacts` requires the contents of `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (empty string for the existing passwordless key; Tauri CLI 2.11 ignores `_PATH` and prompts when unset) loaded via approved secret handling.
 - Set `APPLE_SIGNING_IDENTITY` to an authorized Apple Development identity for stable local Screen Recording grants on macOS (ad-hoc signatures change on rebuild). Distribution requires Developer ID signing, notarization, and stapling; keep Gatekeeper and updater-artifact verification separate from runtime acceptance.
-- Align versions across `package.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json`. The `v*` workflow produces signed artifacts and `latest.json` in a draft — review before publishing to the live feed. Keep Ubuntu 24.04 for `xcap` PipeWire bindings. If a failed DMG build leaves a mounted image, detach it before retrying (`pnpm app:build --bundles app` builds an app-only artifact).
+- Align versions across `package.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json`. The `v*` workflow produces signed artifacts and `latest.json` in a draft — review before publishing to the live feed. Keep Ubuntu 24.04 for `xcap` PipeWire bindings. If a failed DMG build leaves a mounted image, identify and detach the affected image before retrying (`pnpm app:build --bundles app` builds an app-only artifact).
 
 ## Definition of done
 
-Pass the affected checks in `umbra.dev.yaml`, keep `docs/handoff.md` and `docs/change-set-2026-09-05.md` accurate, and report pending native/host acceptance separately from source, packaging, and feed checks.
+Pass the affected checks in `umbra.dev.yaml`, keep `docs/handoff.md` and `docs/change-set-2026-09-05.md` accurate, Native capture, shortcuts, permissions, DPI and updater acceptance require evidence on the relevant hosts; report pending cases separately from source, packaging, and feed checks.
 
 ## Documentation
 
