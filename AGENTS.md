@@ -37,9 +37,20 @@ In `src-tauri/`: `cargo check --locked`, `cargo fmt -- --check`, `cargo clippy -
 
 Pass the affected checks in `umbra.dev.yaml`, keep `docs/handoff.md` and `docs/change-set-2026-09-05.md` accurate, Native capture, shortcuts, permissions, DPI and updater acceptance require evidence on the relevant hosts; report pending cases separately from source, packaging, and feed checks.
 
-## Documentation
+## Docs
 
-Axio vault folder `~/umbral/axio/docs/components/axio-capture/` (GitHub `axio-sh/docs`).
+This repository's notes are in the Umbral vault (`~/umbral/vault`), not in
+this repository. Start at its component note, then the brand's home note:
+
+1. `~/umbral/vault/umbra-ninja/components/capture/Umbra Ninja Capture.md`: what this
+   repository is, where it runs and how it's released.
+2. `~/umbral/vault/umbra-ninja/Umbra Ninja.md`: the brand and its other components.
+
+Without the vault on this machine, the same paths are in
+[umbra-ninja/docs](https://github.com/umbra-ninja/docs). Find any note with
+`python3 ~/umbral/vault/handbook/tools/find-note.py <component-id or name>`.
+
+Axio vault folder `~/umbral/vault/axio/components/axio-capture/` (GitHub `axio-sh/docs`).
 
 - Read [DEVELOPMENT](https://github.com/axio-sh/docs/blob/main/components/axio-capture/axio-capture-DEVELOPMENT.md) for Umbra CLI source actions and install ownership.
 - Read the [agent guide](https://github.com/axio-sh/docs/blob/main/components/axio-capture/axio-capture-agent-guide.md) when changing overlay/editor flow, settings, Dock/tray activation, filename tokens, or tracing native/release evidence.
